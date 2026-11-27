@@ -4,95 +4,138 @@
 
 @layer base {
   :root {
-    --bg-dark: #070a12;
-    --card-bg: rgba(15, 23, 42, 0.5);
-    --card-border: rgba(255, 255, 255, 0.08);
-    --accent-cyan: #00f0ff;
-    --accent-emerald: #10b981;
+    --background: #FAF8F5;
+    --foreground: #141413;
+    --muted: #F3EFE9;
+    --muted-foreground: #66615A;
+    --card: #FFFFFF;
+    --card-foreground: #141413;
+    --border: #E8E3D9;
+    --border-subtle: #F0ECE4;
+    --accent-gold: #967046;
+    --accent-gold-light: #C5A059;
+    --charcoal-900: #141413;
+    --charcoal-800: #1C1A18;
   }
 
   html {
-    background-color: var(--bg-dark);
-    color: #f1f5f9;
+    background-color: #FAF8F5;
+    color: #141413;
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--bg-dark);
-    color: #f1f5f9;
+    background-color: #FAF8F5;
+    color: #141413;
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     margin: 0;
     padding: 0;
-    min-h-screen: 100vh;
+    min-height: 100vh;
   }
   
   code, pre, .font-mono {
     font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
+  .font-serif, .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
   ::selection {
-    background: rgba(0, 240, 255, 0.25);
-    color: #ffffff;
+    background: rgba(150, 112, 70, 0.25);
+    color: #141413;
   }
 }
 
-/* Custom Editorial Cards & Surfaces */
+/* Custom Editorial Luxury Cards & Surfaces */
 .surface-card {
-  background-color: rgba(13, 19, 32, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: #FFFFFF;
+  border: 1px solid #E8E3D9;
+  box-shadow: 0 4px 20px -4px rgba(20, 20, 19, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background-color: rgba(18, 26, 43, 0.95);
+  border-color: #C5A059;
+  box-shadow: 0 10px 28px -6px rgba(150, 112, 70, 0.12);
 }
 
-.surface-card-accent:hover {
-  border-color: rgba(0, 240, 255, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.12);
+/* Charcoal Black Contrasting Card */
+.surface-dark {
+  background-color: #141413;
+  border: 1px solid rgba(232, 227, 217, 0.12);
+  color: #FAF8F5;
 }
 
-/* Subtle Grid Background */
-.bg-grid-subtle {
-  background-size: 60px 60px;
+/* Subtle Warm Grid Background */
+.bg-grid-warm {
+  background-size: 48px 48px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(150, 112, 70, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(150, 112, 70, 0.04) 1px, transparent 1px);
 }
 
-/* Editorial Gradient Text */
-.gradient-heading {
-  background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+/* Gold Gradient Heading */
+.gradient-gold {
+  background: linear-gradient(135deg, #141413 30%, #967046 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.gradient-accent {
-  background: linear-gradient(135deg, #00f0ff 0%, #10b981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.text-gold {
+  color: #967046;
 }
 
-/* Custom Scrollbar */
+/* Custom Refined Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070a12;
+  background: #FAF8F5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
+  background: #D8D2C4;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #967046;
+}
+
+/* Atmospheric Warm Gold Drift Keyframes */
+@keyframes gold-drift-1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-4%, 5%) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-7%, 2%) scale(0.96);
+    opacity: 0.75;
+  }
+}
+
+@keyframes gold-drift-2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(5%, -4%) scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(2%, -7%) scale(0.97);
+    opacity: 0.7;
+  }
 }
 
 /* Reduced Motion */

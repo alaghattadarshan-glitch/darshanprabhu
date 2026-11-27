@@ -1,55 +1,96 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, FileText, Linkedin, Instagram, Twitter, Github } from 'lucide-react';
+import { ArrowDownRight, FileText, Linkedin, Instagram, Twitter, Github, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { AuroraBackground } from './background/AuroraBackground';
 
 export const Hero: React.FC = () => {
   const triggerConfetti = () => {
     confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.6 }
+      particleCount: 40,
+      spread: 55,
+      origin: { y: 0.6 },
+      colors: ['#967046', '#C5A059', '#141413', '#FAF8F5']
     });
   };
 
-  return (
-    <section id="home" className="pt-20 pb-12 md:py-20 min-h-[90vh] bg-slate-950 flex items-center relative overflow-hidden font-mono border-b border-slate-900/80">
-      
-      {/* Soft Background Spotlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[650px] h-[350px] sm:h-[450px] bg-cyan-500/8 blur-[160px] rounded-full pointer-events-none" />
+  const typewriterTexts = [
+    'Data Scientist & Analyst',
+    'Artificial Intelligence Specialist',
+    'Prompt Engineering Expert',
+    'Transforming Data into Intelligence'
+  ];
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+  const [currentText, setCurrentText] = useState('');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const fullText = typewriterTexts[currentIndex];
+    const typingSpeed = isDeleting ? 35 : 75;
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        setCurrentText(fullText.substring(0, currentText.length + 1));
+        if (currentText === fullText) {
+          setTimeout(() => setIsDeleting(true), 1800);
+        }
+      } else {
+        setCurrentText(fullText.substring(0, currentText.length - 1));
+        if (currentText === '') {
+          setIsDeleting(false);
+          setCurrentIndex((prev) => (prev + 1) % typewriterTexts.length);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [currentText, isDeleting, currentIndex]);
+
+  return (
+    <section
+      id="home"
+      className="scroll-mt-20 pt-20 pb-16 md:py-24 min-h-[90vh] bg-[#FAF8F5] flex items-center relative overflow-hidden font-mono border-b border-[#E8E3D9]"
+    >
+      {/* ========================================================
+          WARM LINEN & GOLDEN AMBIENT LIGHT FIELD
+         ======================================================== */}
+      <AuroraBackground intensity="hero" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* LEFT: Portrait Anchor Frame (Color Image) + Centered Social Icons & Clickable University Block Below Photo */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center space-y-3.5">
+          {/* ========================================================
+              LEFT COLUMN: Original Portrait Anchor Frame + Centered Socials
+             ======================================================== */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center space-y-4">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6 }}
               className="relative w-full max-w-[260px] sm:max-w-xs md:max-w-sm"
             >
-              <div className="surface-card rounded-2xl p-3 border border-slate-800 shadow-2xl relative bg-slate-900/90">
-                <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-slate-950">
+              <div className="surface-card rounded-2xl p-3 border border-[#E8E3D9] shadow-xl relative bg-white">
+                <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-[#F3EFE9]">
                   <img
                     src="/assets/image/darshan-profile-dark.jpg"
                     alt="Darshan Prabhu K — Portrait"
-                    className="w-full h-full object-cover object-center shadow-lg"
+                    className="w-full h-full object-cover object-center shadow-md"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-50" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-50" />
                 </div>
 
-                <div className="mt-2.5 px-1 flex items-center justify-between font-mono text-xs text-slate-300">
-                  <span className="flex items-center gap-1.5 font-bold text-[11px] sm:text-xs">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="mt-3 px-1 flex items-center justify-between font-mono text-xs">
+                  <span className="flex items-center gap-2 font-bold text-[#141413] text-[11px] sm:text-xs">
+                    <span className="w-2 h-2 rounded-full bg-[#967046] inline-block shadow-sm shadow-[#967046]/50" />
                     Darshan Prabhu K
                   </span>
-                  <span className="text-[10px] sm:text-[11px] text-cyan-400 font-semibold">CS Engineering</span>
+                  <span className="text-[10px] sm:text-[11px] text-[#967046] font-semibold">B.E. Computer Science</span>
                 </div>
               </div>
             </motion.div>
 
-            {/* CENTERED TOUCH-FRIENDLY SOCIAL MEDIA ICONS DIRECTLY BELOW PROFILE PHOTO */}
+            {/* TOUCH-FRIENDLY SOCIAL MEDIA ICONS */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -62,7 +103,7 @@ export const Hero: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-11 h-11 rounded-full surface-card border border-slate-800 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 hover:scale-110 active:scale-95 transition-all shadow-md bg-slate-900/90"
+                className="w-11 h-11 rounded-full surface-card border border-[#E8E3D9] flex items-center justify-center text-[#66615A] hover:text-[#967046] hover:border-[#967046] hover:scale-105 active:scale-95 transition-all shadow-sm bg-white"
                 title="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -74,7 +115,7 @@ export const Hero: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-11 h-11 rounded-full surface-card border border-slate-800 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 hover:scale-110 active:scale-95 transition-all shadow-md bg-slate-900/90"
+                className="w-11 h-11 rounded-full surface-card border border-[#E8E3D9] flex items-center justify-center text-[#66615A] hover:text-[#967046] hover:border-[#967046] hover:scale-105 active:scale-95 transition-all shadow-sm bg-white"
                 title="Instagram Profile"
               >
                 <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -86,7 +127,7 @@ export const Hero: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter"
-                className="w-11 h-11 rounded-full surface-card border border-slate-800 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 hover:scale-110 active:scale-95 transition-all shadow-md bg-slate-900/90"
+                className="w-11 h-11 rounded-full surface-card border border-[#E8E3D9] flex items-center justify-center text-[#66615A] hover:text-[#967046] hover:border-[#967046] hover:scale-105 active:scale-95 transition-all shadow-sm bg-white"
                 title="Twitter / X Profile"
               >
                 <Twitter className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -98,14 +139,14 @@ export const Hero: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="w-11 h-11 rounded-full surface-card border border-slate-800 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 hover:scale-110 active:scale-95 transition-all shadow-md bg-slate-900/90"
+                className="w-11 h-11 rounded-full surface-card border border-[#E8E3D9] flex items-center justify-center text-[#66615A] hover:text-[#967046] hover:border-[#967046] hover:scale-105 active:scale-95 transition-all shadow-sm bg-white"
                 title="GitHub Profile"
               >
                 <Github className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
             </motion.div>
 
-            {/* CLICKABLE UNIVERSITY BLOCK DIRECTLY BELOW SOCIAL ICONS */}
+            {/* Clickable University Block */}
             <motion.a
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -113,46 +154,52 @@ export const Hero: React.FC = () => {
               href="https://www.linkedin.com/school/sapthagiri-nps-university/posts/?feedView=all"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full max-w-[260px] sm:max-w-xs md:max-w-sm text-center py-2 px-3 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-800/80 hover:border-cyan-400/50 transition-all shadow-md group block cursor-pointer"
+              className="w-full max-w-[260px] sm:max-w-xs md:max-w-sm text-center py-2.5 px-3 rounded-xl bg-white hover:bg-[#F3EFE9] border border-[#E8E3D9] hover:border-[#967046]/60 transition-all shadow-sm group block cursor-pointer"
             >
-              <div className="font-mono font-extrabold text-xs sm:text-sm text-slate-100 group-hover:text-cyan-400 transition-colors uppercase tracking-wider">
+              <div className="font-mono font-bold text-xs sm:text-sm text-[#141413] group-hover:text-[#967046] transition-colors uppercase tracking-wider">
                 SAPTHAGIRI NPS UNIVERSITY
               </div>
-              <div className="font-mono text-[10px] sm:text-[11px] text-slate-400 group-hover:text-slate-200 transition-colors font-medium">
-                (BEYOND ACADEMICS)
+              <div className="font-mono text-[10px] sm:text-[11px] text-[#716D64] group-hover:text-[#141413] transition-colors font-medium">
+                BENGALURU &bull; BEYOND ACADEMICS
               </div>
             </motion.a>
           </div>
 
-          {/* RIGHT: High-Density Rich Visual Typography */}
-          <div className="lg:col-span-7 space-y-5 text-left flex flex-col justify-center">
+          {/* ========================================================
+              RIGHT COLUMN: Editorial Fashion-Tech Typography & CTAs
+             ======================================================== */}
+          <div className="lg:col-span-7 space-y-6 text-left flex flex-col justify-center max-w-full">
             
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="space-y-3"
+              className="space-y-3.5 max-w-full"
             >
-              {/* Prominent OPEN TO INTERNSHIPS Status */}
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800/80 font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-2 shadow-md">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  OPEN TO AI/ML & DATA SCIENCE INTERNSHIPS
+              {/* Editorial Eyebrow with Golden Bronze Accent */}
+              <div className="flex flex-wrap items-center gap-2 max-w-full">
+                <span className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.25em] uppercase text-[#967046]">
+                  &mdash; ONE SYSTEM. AI MODELS &amp; FULL-STACK ARCHITECTURE.
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="px-2.5 py-1 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/80 font-mono text-[10px] sm:text-xs font-bold tracking-widest uppercase">
-                  // SYSTEM PROFILE
+              {/* Status Pill */}
+              <div className="flex flex-wrap items-center gap-2 pt-0.5 max-w-full">
+                <span className="px-3 py-1 rounded-full bg-white text-[#141413] border border-[#E8E3D9] font-mono text-[10px] sm:text-xs font-semibold tracking-wider uppercase flex items-center gap-2 shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-[#967046] inline-block shadow-sm shadow-[#967046]/50" />
+                  <span>OPEN TO AI/ML &amp; DATA SCIENCE INTERNSHIPS</span>
                 </span>
-                <span className="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800 font-mono text-[10px] sm:text-[11px]">
-                  SAPTHAGIRI NPS UNIVERSITY
+                <span className="px-2.5 py-1 rounded bg-[#F3EFE9] text-[#716D64] border border-[#E8E3D9] font-mono text-[10px] sm:text-[11px]">
+                  CLASS OF 2028
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight font-mono uppercase leading-tight sm:leading-none break-words">
-                HELLO, I'M<br />
-                <span className="gradient-heading">DARSHAN PRABHU K</span>
+              {/* Editorial Luxury Headline: Playfair Display Italic */}
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.8rem] font-bold text-[#141413] tracking-tight leading-[1.04] font-sans">
+                Darshan Prabhu K.
+                <span className="block font-serif italic font-normal text-[#967046] mt-1 sm:mt-2 text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem]">
+                  Engineering without guesswork.
+                </span>
               </h1>
             </motion.div>
 
@@ -160,37 +207,42 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="space-y-4"
+              className="space-y-4 max-w-full"
             >
-              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-cyan-400 font-mono uppercase tracking-wide">
-                AI & DATA SCIENCE ENGINEER
-              </h2>
+              {/* Typewriter Subtitle */}
+              <div className="space-y-1">
+                <div className="text-xs sm:text-sm font-mono text-[#66615A] flex items-center gap-2 min-h-[24px]">
+                  <span className="text-[#967046] font-bold">&mdash;</span>
+                  <span className="text-[#141413] font-semibold">{currentText}</span>
+                  <span className="w-1.5 h-4 bg-[#967046] animate-pulse inline-block" />
+                </div>
+              </div>
 
-              <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed font-sans max-w-xl">
-                Building intelligent, practical software products combining PuLP MILP optimization solvers, XGBoost quantile regressors, and high-performance full-stack architectures.
+              <p className="text-xs sm:text-sm md:text-base text-[#48443F] leading-relaxed font-sans max-w-xl font-normal">
+                Building intelligent, practical software products combining mathematical optimization solvers, machine learning regressors, and high-performance full-stack architectures.
               </p>
 
               {/* Info Badges */}
-              <div className="flex flex-wrap gap-2 font-mono text-[11px] sm:text-xs pt-1">
-                <span className="px-3 py-1 rounded bg-slate-900 text-slate-200 border border-slate-800 font-semibold">
-                  AI & OPTIMIZATION SOLVERS
+              <div className="flex flex-wrap gap-2 font-mono text-[11px] sm:text-xs pt-1 max-w-full">
+                <span className="px-3 py-1 rounded-lg bg-white text-[#141413] border border-[#E8E3D9] font-semibold shadow-xs">
+                  AI &amp; OPTIMIZATION SOLVERS
                 </span>
-                <span className="px-3 py-1 rounded bg-slate-900 text-slate-200 border border-slate-800 font-semibold">
+                <span className="px-3 py-1 rounded-lg bg-white text-[#141413] border border-[#E8E3D9] font-semibold shadow-xs">
                   QUANTILE ML REGRESSION
                 </span>
-                <span className="px-3 py-1 rounded bg-slate-900 text-slate-200 border border-slate-800 font-semibold">
+                <span className="px-3 py-1 rounded-lg bg-white text-[#141413] border border-[#E8E3D9] font-semibold shadow-xs">
                   FULL-STACK ARCHITECTURE
                 </span>
               </div>
 
-              {/* CTAs */}
+              {/* Action CTAs: High Contrast Solid Black & Warm Linen */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2 font-mono text-xs">
                 <a
                   href="#projects"
-                  className="px-6 py-3.5 font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 uppercase tracking-wide min-h-[44px]"
+                  className="px-6 py-3.5 font-bold text-[#FAF8F5] bg-[#141413] hover:bg-[#2C2926] rounded-xl transition-all shadow-md flex items-center justify-center gap-2 uppercase tracking-wide min-h-[44px] group border border-[#141413]"
                 >
                   <span>EXPLORE PROJECTS</span>
-                  <ArrowDownRight className="w-4 h-4" />
+                  <ArrowDownRight className="w-4 h-4 text-[#C5A059] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
                 </a>
 
                 <a
@@ -198,9 +250,9 @@ export const Hero: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={triggerConfetti}
-                  className="px-6 py-3.5 font-bold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded-xl transition-all flex items-center justify-center gap-2 uppercase tracking-wide min-h-[44px]"
+                  className="px-6 py-3.5 font-bold text-[#141413] bg-white hover:bg-[#F3EFE9] border border-[#E8E3D9] hover:border-[#967046] rounded-xl transition-all flex items-center justify-center gap-2 uppercase tracking-wide min-h-[44px] shadow-sm"
                 >
-                  <FileText className="w-4 h-4 text-emerald-400" />
+                  <FileText className="w-4 h-4 text-[#967046]" />
                   <span>DOWNLOAD RESUME</span>
                 </a>
               </div>
@@ -210,7 +262,6 @@ export const Hero: React.FC = () => {
 
         </div>
       </div>
-
     </section>
   );
 };

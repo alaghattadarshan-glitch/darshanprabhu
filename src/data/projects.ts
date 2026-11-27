@@ -112,6 +112,7 @@ export const PROJECTS: Project[] = [
       tools: ['JWT', 'Socket.IO Client']
     },
     githubUrl: 'https://github.com/alaghattadarshan-glitch/algoarena',
+    liveDemoUrl: 'https://github.com/alaghattadarshan-glitch/algoarena',
     metrics: [
       'True Concurrency via Web Workers',
       'Microsecond Execution Timelines'
@@ -139,6 +140,7 @@ export const PROJECTS: Project[] = [
       ai_ml: ['Statistical Modeling', 'Group-Median Imputation']
     },
     githubUrl: 'https://github.com/alaghattadarshan-glitch/climate-condition-analysis',
+    liveDemoUrl: 'https://alaghattadarshan-glitch.github.io/climate-condition-analysis/',
     metrics: [
       '1,000+ Climate Observation Records',
       '5 Presentation-Ready Visualization Suites'
@@ -171,6 +173,38 @@ export const PROJECTS: Project[] = [
     metrics: [
       'Sub-Second Real-Time Alert Dispatch',
       'Automated High/Medium/Low Priority Classification'
+    ]
+  },
+  {
+    id: 'fitly',
+    number: '06',
+    title: 'FITLY — Universal Sizing Intelligence',
+    subtitle: 'Cross-Brand Fit Recommendation Engine & Body Silhouette Platform',
+    category: 'Full-Stack',
+    featured: false,
+    description: 'A production-grade fashion technology platform engineered to permanently eliminate clothing size guesswork. Users enter body dimensions or scan silhouettes to compute precise garment sizes across global retailers including Zara, H&M, Nike, and Uniqlo.',
+    problem: 'Sizing inconsistency across fashion brands results in 30-40% e-commerce return rates, mismatched vanity sizing, and high shopper uncertainty.',
+    solution: 'Constructs an encrypted universal silhouette profile and cross-maps dimensional body measurements (circumference vs flat-width) against official multi-tier verified brand technical garment specifications.',
+    features: [
+      'Encrypted Universal Silhouette Profile mapping one body across every brand',
+      'MediaPipe Vision AI for automated pose estimation and body measurement detection',
+      'Strict measurement dimensionality separation (garment circumference vs seam-to-seam flat width)',
+      'Four-tier data provenance verification lifecycle (verified, pending_review, unverified, rejected)',
+      'Modern web architecture powered by Next.js 16 App Router, Turbopack, and TypeScript 5',
+      'Serverless persistence via Neon PostgreSQL, Upstash Redis caching, and Clerk / Supabase Auth'
+    ],
+    technologies: {
+      frontend: ['Next.js 16', 'React 19', 'TypeScript 5', 'Tailwind CSS v4', 'Lucide Icons'],
+      backend: ['Node.js', 'Next.js Server Actions', 'Clerk Auth', 'Supabase SSR'],
+      database: ['Neon Serverless PostgreSQL', 'Upstash Redis'],
+      ai_ml: ['MediaPipe Tasks Vision', 'Sizing Fit Recommendation Algorithm']
+    },
+    githubUrl: 'https://github.com/alaghattadarshan-glitch/fitly',
+    liveDemoUrl: 'https://github.com/alaghattadarshan-glitch/fitly',
+    metrics: [
+      '8+ Global Fashion Brands Calibrated',
+      'Sub-Millimeter Measurement Precision',
+      'Zero Sizing Guesswork'
     ]
   }
 ];

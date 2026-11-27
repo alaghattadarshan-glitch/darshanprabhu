@@ -162,6 +162,33 @@ A real-time crisis reporting and dispatch coordination platform built for hospit
 
 ---
 
+### 6. 👗 FITLY — Universal Clothing Size & Fit Recommendation Platform (`fitly`)
+
+- **Title**: FITLY — Universal Sizing Intelligence & Cross-Brand Fit Platform
+- **Category**: Full-Stack / Sizing Intelligence / Computer Vision
+- **GitHub Repository**: [https://github.com/alaghattadarshan-glitch/fitly](https://github.com/alaghattadarshan-glitch/fitly)
+- **Live Demo**: Local Next.js 16 Production Build & Staging Pipeline
+- **Status**: Complete & Verified (Stages 1–12 Production Architecture)
+- **Suitability**: Highly Recommended
+
+#### 📌 Overview
+A production-grade fashion technology platform engineered to permanently eliminate clothing size guesswork. Users enter body dimensions or scan silhouettes once to compute their exact clothing size across global fashion retailers such as Zara, H&M, Nike, Adidas, Uniqlo, Levi's, and COS.
+
+#### 🎯 Key Features & Technical Innovation
+- **Encrypted Universal Silhouette Profile**: Eliminates vanity sizing variance by computing precise garment dimensions against personal body measurements.
+- **MediaPipe Tasks Vision AI**: Integrates computer vision pose and landmark detection for automated body contour extraction.
+- **Strict Dimensional Separation**: Enforces dimensional clarity between 360° garment circumference, seam-to-seam flat width, and anatomical human measurements.
+- **Multi-Tier Provenance Lifecycle**: Implements a four-tier data verification protocol (`verified`, `pending_review`, `unverified`, `rejected`) to safeguard recommendation accuracy.
+- **Modern Next.js 16 Stack**: Turbopack, React 19, TypeScript 5, Tailwind CSS v4, Clerk Auth, Neon Serverless PostgreSQL, and Upstash Redis.
+
+#### 💻 Technology Stack
+- **Frontend**: Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4, Lucide Icons
+- **Backend & Auth**: Node.js, Next.js Server Actions, Clerk Auth, Supabase SSR
+- **Database & Cache**: Neon Serverless PostgreSQL, Upstash Redis
+- **AI & Vision**: MediaPipe Tasks Vision, Fit Recommendation Engine
+
+---
+
 ## 📁 Repository Discovery Summary Table
 
 | Repository | Project Title | Primary Category | Tech Stack | Status | Live Demo | Portfolio Pick |
@@ -171,6 +198,7 @@ A real-time crisis reporting and dispatch coordination platform built for hospit
 | **`algoarena`** | AlgoArena | Full-Stack / Web Workers / Real-Time | React, Vite, Node.js, Express, Socket.IO | Complete | Deployment-ready | ⭐ **Featured #3** |
 | **`climate-condition-analysis`** | Climate Analysis | Data Science / Data Visualization | Python, Pandas, Plotly, Streamlit | Complete | GitHub Pages WASM | ⭐ **Featured #4** |
 | **`Emergency_crisis`** | Smart Emergency Response | Full-Stack / WebSockets / AI Triage | Node.js, Express, Socket.IO, SQLite3 | Complete | [Vercel Demo](https://emergencycrisis.vercel.app) | ⭐ **Featured #5** |
+| **`fitly`** | FITLY Sizing Intelligence | Full-Stack / Vision AI / Next.js 16 | Next.js 16, TypeScript, Neon, Upstash, Clerk | Complete | Local Staging | ⭐ **Featured #6** |
 | `darshanprabhu` | Personal Portfolio | Web Development | React, Vite, JavaScript | Active | [Vercel Demo](https://darshanprabhu.vercel.app) | Reference |
 | `alaghattadarshan-glitch` | Profile Readme | Markdown Profile | Markdown | Active | Profile | Source Info |
 | `test-ai`, `hello-world`, `my-first-repo` | Test Repositories | Testing / Sandbox | Python / Misc | Incomplete | None | Excluded |

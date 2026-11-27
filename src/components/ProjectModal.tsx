@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Project } from '../data/projects';
-import { X, Github, ExternalLink, ShieldAlert, Zap, CheckCircle2, RefreshCw, Cpu, AlertTriangle } from 'lucide-react';
+import { X, Github, ExternalLink, CheckCircle2, RefreshCw, AlertTriangle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface ProjectModalProps {
@@ -11,6 +11,18 @@ interface ProjectModalProps {
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const [selectedPreset, setSelectedPreset] = useState<number>(0);
   const [stockOutSimulated, setStockOutSimulated] = useState<boolean>(false);
+
+  // Lock body scroll on mobile and desktop when modal is open
+  useEffect(() => {
+    if (project) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [project]);
 
   if (!project) return null;
 
@@ -64,72 +76,72 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     return ing;
   });
 
-  const totalProtein = ingredientsToDisplay.reduce((acc, curr) => acc + curr.proteinG, 0);
-
   const handleSimulateStockOut = () => {
     setStockOutSimulated(!stockOutSimulated);
     if (!stockOutSimulated) {
       confetti({
-        particleCount: 40,
-        spread: 50,
-        origin: { y: 0.5 },
-        colors: ['#00f0ff', '#10b981', '#ffffff']
+        particleCount: 30,
+        spread: 45,
+        origin: { y: 0.5 }
       });
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xl overflow-y-auto font-mono">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-md overflow-y-auto font-mono"
+      onClick={onClose}
+    >
       <div
-        className="relative w-full max-w-4xl surface-card rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl bg-slate-900/95 space-y-6 my-8 max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-4xl surface-card rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 border border-[#E8E3D9] shadow-2xl bg-[#FAF8F5] space-y-6 my-auto max-h-[90dvh] overflow-y-auto text-[#141413]"
         onClick={e => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl bg-white hover:bg-[#F3EFE9] text-[#141413] border border-[#E8E3D9] transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center z-20 cursor-pointer shadow-sm"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header */}
-        <div className="space-y-2">
+        <div className="space-y-2 pr-10">
           <div className="flex items-center gap-2 text-xs">
-            <span className="px-3 py-1 rounded bg-slate-950 text-cyan-400 border border-slate-800 font-bold">
-              {project.number} / {project.category}
+            <span className="px-3 py-1 rounded-full bg-[#F3EFE9] text-[#967046] border border-[#E8E3D9] font-semibold text-[11px] tracking-wider">
+              0{project.number} / {project.category}
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-sans uppercase">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] font-sans uppercase">
             {project.title}
           </h2>
-          <p className="text-xs sm:text-sm text-cyan-400 font-semibold">
+          <p className="text-xs sm:text-sm text-[#967046] font-medium font-mono">
             {project.subtitle}
           </p>
         </div>
 
         {/* Description */}
-        <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#48443F] font-sans leading-relaxed font-normal">
           {project.description}
         </p>
 
         {/* Problem vs Solution */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-rose-400 uppercase text-[10px] block">
+          <div className="p-4 rounded-xl bg-white border border-[#E8E3D9] shadow-sm space-y-1.5">
+            <span className="font-semibold text-[#B94A48] uppercase text-[10px] block tracking-wider font-mono">
               Core Problem:
             </span>
-            <p className="text-slate-300 font-sans leading-relaxed">
+            <p className="text-[#66615A] font-sans leading-relaxed font-normal">
               {project.problem}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-            <span className="font-bold text-emerald-400 uppercase text-[10px] block">
+          <div className="p-4 rounded-xl bg-white border border-[#E8E3D9] shadow-sm space-y-1.5">
+            <span className="font-semibold text-[#967046] uppercase text-[10px] block tracking-wider font-mono">
               Engineering Solution:
             </span>
-            <p className="text-slate-300 font-sans leading-relaxed">
+            <p className="text-[#66615A] font-sans leading-relaxed font-normal">
               {project.solution}
             </p>
           </div>
@@ -137,31 +149,31 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* EMBEDDED PU LP MILP DEMO (IF AI DIET CORNER) */}
         {isDietCorner && (
-          <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4 text-xs">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="font-bold text-cyan-400 uppercase">
+          <div className="p-5 rounded-2xl bg-white border border-[#E8E3D9] shadow-sm space-y-4 text-xs">
+            <div className="flex items-center justify-between border-b border-[#E8E3D9] pb-3">
+              <span className="font-semibold text-[#141413] uppercase tracking-wide">
                 Interactive PuLP MILP Solver & Substitution Engine
               </span>
-              <span className="text-[10px] text-emerald-400 font-bold">FastAPI Backend Solver</span>
+              <span className="text-[10px] text-[#967046] font-mono font-medium">FastAPI Solver</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
               <div className="md:col-span-5 space-y-3">
-                <span className="text-[10px] text-slate-400 uppercase block">Select Macro Preset:</span>
+                <span className="text-[10px] text-[#716D64] uppercase block tracking-wider">Select Macro Preset:</span>
                 <div className="space-y-1.5">
                   {presets.map((preset, idx) => (
                     <button
                       key={preset.name}
                       onClick={() => setSelectedPreset(idx)}
-                      className={`w-full p-2.5 rounded-lg text-left text-xs transition-all border ${
+                      className={`w-full p-2.5 rounded-lg text-left text-xs transition-all border cursor-pointer ${
                         selectedPreset === idx
-                          ? 'bg-slate-900 border-cyan-400 text-white font-bold'
-                          : 'bg-slate-950/80 border-slate-800 text-slate-400'
+                          ? 'bg-[#141413] border-[#141413] text-[#FAF8F5] font-semibold shadow-sm'
+                          : 'bg-[#FAF8F5] border-[#E8E3D9] text-[#66615A] hover:border-[#967046]'
                       }`}
                     >
                       <div className="flex justify-between">
                         <span>{preset.name.split(' ')[0]}</span>
-                        <span className="text-cyan-400">{preset.protein}g P</span>
+                        <span className="font-mono">{preset.protein}g P</span>
                       </div>
                     </button>
                   ))}
@@ -169,10 +181,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
                 <button
                   onClick={handleSimulateStockOut}
-                  className={`w-full py-2 px-3 rounded-lg text-[11px] font-bold transition-all border flex items-center justify-center gap-1.5 ${
+                  className={`w-full py-2 px-3 rounded-lg text-[11px] font-semibold transition-all border flex items-center justify-center gap-1.5 cursor-pointer ${
                     stockOutSimulated
-                      ? 'bg-orange-950 border-orange-500 text-orange-300'
-                      : 'bg-slate-900 text-slate-300 border-slate-700'
+                      ? 'bg-[#C5A059]/20 border-[#967046] text-[#967046]'
+                      : 'bg-[#F3EFE9] text-[#141413] border-[#E8E3D9] hover:bg-[#E8E3D9]'
                   }`}
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${stockOutSimulated ? 'animate-spin' : ''}`} />
@@ -181,20 +193,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
 
               <div className="md:col-span-7 space-y-2">
-                <span className="text-[10px] text-slate-400 uppercase block">Solved Gram Portions:</span>
+                <span className="text-[10px] text-[#716D64] uppercase block tracking-wider">Solved Gram Portions:</span>
                 
                 {stockOutSimulated && (
-                  <div className="p-2 rounded bg-orange-950/80 border border-orange-500/40 text-[10px] text-orange-200">
+                  <div className="p-2 rounded bg-[#C5A059]/15 border border-[#C5A059]/40 text-[10px] text-[#967046] font-medium">
                     Auto-substituted "Air-Fried Organic Tofu" (155g) for Fresh Paneer.
                   </div>
                 )}
 
                 {ingredientsToDisplay.map((ing, i) => (
-                  <div key={i} className="p-2.5 rounded bg-slate-900 border border-slate-800 flex justify-between text-[11px]">
-                    <span className={ing.name.includes('Substituted') ? 'text-orange-300 font-bold' : 'text-slate-200'}>
+                  <div key={i} className="p-2.5 rounded bg-[#FAF8F5] border border-[#E8E3D9] flex justify-between text-[11px]">
+                    <span className={ing.name.includes('Substituted') ? 'text-[#967046] font-semibold' : 'text-[#48443F]'}>
                       {ing.name}
                     </span>
-                    <span className="text-cyan-300 font-bold">{ing.grams}g</span>
+                    <span className="text-[#141413] font-mono font-bold">{ing.grams}g</span>
                   </div>
                 ))}
               </div>
@@ -204,14 +216,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Features List */}
         <div className="space-y-3">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-xs font-semibold text-[#141413] uppercase tracking-wider block">
             Full Technical Feature Set:
           </span>
           <div className="space-y-2 text-xs font-sans">
             {project.features.map((feat, idx) => (
-              <div key={idx} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span className="text-slate-200">{feat}</span>
+              <div key={idx} className="p-3 rounded-xl bg-white border border-[#E8E3D9] shadow-sm flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#967046] shrink-0 mt-0.5" />
+                <span className="text-[#48443F] font-normal">{feat}</span>
               </div>
             ))}
           </div>
@@ -219,12 +231,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Tech Stack Breakdown */}
         <div className="space-y-3">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-xs font-semibold text-[#141413] uppercase tracking-wider block">
             Verified Stack Tags:
           </span>
           <div className="flex flex-wrap gap-2 text-xs">
             {Object.values(project.technologies).flat().map(t => (
-              <span key={t} className="px-2.5 py-1 rounded bg-slate-950 text-slate-200 border border-slate-800 text-[11px]">
+              <span key={t} className="px-2.5 py-1 rounded bg-[#F3EFE9] text-[#141413] border border-[#E8E3D9] text-[11px] font-medium">
                 {t}
               </span>
             ))}
@@ -232,16 +244,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {/* Action Links */}
-        <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="pt-4 border-t border-[#E8E3D9] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3">
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold border border-slate-700 flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-[#F3EFE9] text-[#141413] border border-[#E8E3D9] hover:border-[#967046] flex items-center gap-2 font-bold transition-colors shadow-sm"
             >
-              <Github className="w-4 h-4 text-cyan-400" />
-              <span>GitHub Repo</span>
+              <Github className="w-4 h-4" />
+              <span>GITHUB REPOSITORY</span>
             </a>
 
             {project.liveDemoUrl && (
@@ -249,17 +261,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-emerald-300 font-bold border border-emerald-800 flex items-center gap-2"
+                className="px-4 py-2 rounded-xl bg-[#141413] hover:bg-[#2C2926] text-[#FAF8F5] flex items-center gap-2 font-bold transition-colors shadow-sm"
               >
-                <ExternalLink className="w-4 h-4" />
-                <span>Live Demo</span>
+                <ExternalLink className="w-4 h-4 text-[#C5A059]" />
+                <span>LIVE DEMO</span>
               </a>
             )}
           </div>
 
           <button
             onClick={onClose}
-            className="px-4 py-2.5 rounded-lg bg-slate-950 hover:bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+            className="px-4 py-2 rounded-xl text-[#716D64] hover:text-[#141413] transition-colors cursor-pointer font-medium"
           >
             Close
           </button>
