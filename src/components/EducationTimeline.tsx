@@ -8,7 +8,7 @@ export const EducationTimeline: React.FC = () => {
       period: '2024 — 2028 (EXPECTED)',
       title: 'B.E. Computer Science Engineering',
       institution: 'Sapthagiri NPS University, Bengaluru',
-      detail: 'Current CGPA: 8.3 • Specializing in Data Science, Machine Learning Regressors & AI Solvers'
+      detail: 'Current CGPA: 7.5 • Specializing in Data Science, Machine Learning Regressors & AI Solvers'
     },
     {
       period: '2025 — PRESENT',

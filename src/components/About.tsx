@@ -138,7 +138,7 @@ export const About: React.FC = () => {
               <div className="surface-card rounded-xl p-3.5 border border-[#E8E3D9] bg-white shadow-sm flex items-center justify-between hover:border-[#C5A059] transition-all">
                 <div>
                   <span className="text-[#716D64] text-[10px] uppercase block tracking-wider">Academic Performance</span>
-                  <span className="text-[#967046] font-bold text-sm">CGPA 8.3</span>
+                  <span className="text-[#967046] font-bold text-sm">CGPA 7.5</span>
                 </div>
                 <Award className="w-4 h-4 text-[#967046] shrink-0" />
               </div>
@@ -270,7 +270,7 @@ export const About: React.FC = () => {
             <div className="surface-card rounded-xl p-3 border border-[#E8E3D9] bg-white shadow-sm flex items-center justify-between">
               <div>
                 <span className="text-[#716D64] text-[10px] uppercase block tracking-wider">Academic Performance</span>
-                <span className="text-[#967046] font-bold text-sm">CGPA 8.3</span>
+                <span className="text-[#967046] font-bold text-sm">CGPA 7.5</span>
               </div>
               <Award className="w-5 h-5 text-[#967046] shrink-0" />
             </div>
